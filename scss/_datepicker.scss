@@ -1,0 +1,411 @@
+/* ==========================================================
+   Unified Date Picker — matches Equipment Reservation style
+   ========================================================== */
+
+/* Wrapper: the positioning anchor for the dropdown */
+.date-picker-wrapper {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+
+    // Inside table cells, maintain fit-content to allow other elements (like time selects) to stay close
+    td & {
+        width: fit-content;
+    }
+}
+
+/* -------------------------------------------------------
+   Trigger: pill-shaped button (like equipment-reservation)
+   ------------------------------------------------------- */
+.date-picker-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 42px;
+    padding: 0 1.25rem;
+    max-width: 240px;
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem; // matches textfield
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    box-sizing: border-box;
+
+    i,
+    .material-symbols-outlined {
+        color: var(--primary-color);
+        font-size: 1.25rem;
+    }
+
+    .picker-display-text {
+        font-weight: 700;
+        font-size: 0.9375rem;
+        color: var(--text-primary);
+    }
+
+    &:hover {
+        border-color: var(--primary-color);
+        background: rgba(var(--primary-color-rgb), 0.02);
+        box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.08);
+    }
+
+    // Compact variant for inside table cells
+    &.compact {
+        padding: 0.3rem 0.75rem;
+        font-size: 0.8125rem;
+        border-radius: 6px;
+
+        i {
+            font-size: 0.875rem;
+        }
+
+        .picker-display-text {
+            font-size: 0.8125rem;
+        }
+    }
+}
+
+/* Legacy .date-input-group support (keeps backwards compat) */
+.date-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    .form-input {
+        padding-right: 2.5rem !important;
+        cursor: pointer;
+        width: 100%;
+
+        &:hover {
+            border-color: var(--primary-color);
+        }
+    }
+
+    .picker-icon {
+        position: absolute;
+        right: 10px;
+        color: var(--text-secondary);
+        pointer-events: none;
+        font-size: 0.9375rem;
+        transition: color 0.2s;
+    }
+
+    &:hover .picker-icon {
+        color: var(--primary-color);
+    }
+}
+
+/* -------------------------------------------------------
+   Dropdown Panel
+   ------------------------------------------------------- */
+.date-picker-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 340px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s cubic-bezier(0.165, 0.84, 0.44, 1),
+        visibility 0.25s,
+        transform 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 2000; // Increase z-index to stay above everything else
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    // Open upward logic: Default is downward (top: 100%). 
+    // The .open-upward class is toggled by JS based on available viewport space.
+    &.open-upward {
+        top: auto;
+        bottom: calc(100% + 12px);
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+
+        &.active {
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    [data-theme="dark"] & {
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* --- Global Anti-Masking Fixes --- 
+   Force containers to show overflowing content (like datepickers) 
+-------------------------------------------------------------- */
+.info-table-container,
+.reservation-main,
+.reservation-container,
+.section-card,
+.card-inner-body {
+    overflow: visible !important;
+}
+
+// Adjust reservation container to maintain rounded corners with visible overflow
+.reservation-container {
+    border-radius: 1rem;
+
+    .reservation-sidebar {
+        border-top-left-radius: 1rem;
+        border-bottom-left-radius: 1rem;
+    }
+
+    .reservation-main {
+        border-top-right-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+    }
+}
+
+/* -------------------------------------------------------
+   Picker Header (month navigation)
+   ------------------------------------------------------- */
+.picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+
+    .picker-month-year {
+        font-weight: 700;
+        color: var(--text-primary);
+        font-size: 1.125rem;
+        letter-spacing: 0.25px;
+    }
+
+    .picker-nav-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.8125rem;
+
+        &:hover {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+    }
+}
+
+/* -------------------------------------------------------
+   Weekday Labels Row
+   ------------------------------------------------------- */
+.picker-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 0.25rem;
+
+    span {
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        opacity: 0.5;
+        padding: 0.25rem 0;
+    }
+}
+
+/* -------------------------------------------------------
+   Days Grid
+   ------------------------------------------------------- */
+.picker-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+
+    .picker-day {
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem; // large numbers — matches screenshot
+        font-weight: 600;
+        color: var(--text-primary);
+        cursor: pointer;
+        border-radius: 0.75rem; // rounded rectangle — matches screenshot
+        transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+        user-select: none;
+
+        &:hover:not(.outside):not(.active) {
+            background: var(--nav-active-bg);
+            color: var(--primary-color);
+        }
+
+        &.outside {
+            color: var(--text-secondary);
+            opacity: 0.2;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        &.today:not(.active) {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 5px;
+                width: 4px;
+                height: 4px;
+                background: var(--primary-color);
+                border-radius: 50%;
+            }
+        }
+
+        &.active {
+            background: var(--primary-color) !important;
+            color: #fff !important;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.35);
+
+            &::after {
+                background: rgba(255, 255, 255, 0.7) !important;
+            }
+        }
+    }
+}
+
+/* -------------------------------------------------------
+   Month/Year Selector Grids
+   ------------------------------------------------------- */
+.picker-months,
+.picker-years {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-top: 0.5rem;
+
+    .picker-month,
+    .picker-year {
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        cursor: pointer;
+        border-radius: 0.75rem;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+
+        &:hover {
+            background: var(--nav-active-bg);
+            color: var(--primary-color);
+            border-color: rgba(var(--primary-color-rgb), 0.1);
+        }
+
+        &.active {
+            background: var(--primary-color);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        &.current {
+            color: var(--primary-color);
+            border-color: rgba(var(--primary-color-rgb), 0.2);
+            background: rgba(var(--primary-color-rgb), 0.05);
+        }
+    }
+}
+
+.picker-years {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+
+    .picker-year {
+        height: 48px;
+        font-size: 0.875rem;
+    }
+}
+
+/* Header Interaction */
+.picker-month-year {
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+
+    &:hover {
+        background: var(--nav-active-bg);
+        color: var(--primary-color);
+    }
+}
+
+.picker-nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+
+    i {
+        font-size: 0.875rem;
+    }
+
+    &:hover {
+        background: var(--primary-color);
+        color: #fff;
+        border-color: var(--primary-color);
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.2);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+/* -------------------------------------------------------
+   Picker Footer (Today Button)
+   ------------------------------------------------------- */
+.picker-footer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+
+    .picker-today-btn {
+        @extend .picker-nav-btn;
+        width: auto;
+        padding: 0 1rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最新消息列表 - Hyweb OA System</title>
+    <link rel="icon" type="image/png" href="images/hy_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fon
+     tAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Floating Toggle Button (Visible when collapsed) -->
+        <button id="floating-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <!-- Left Sidebar (Loaded Dynamically) -->
+        <div id="sidebar-placeholder"></div>
+        <div class="main-body">
+            <!-- Header (Loaded Dynamically) -->
+            <div id="header-placeholder"></div>
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- News List Table Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fa-solid fa-bullhorn" style="color: #3498db;"></i> 最新消息
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="hy-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 15%;" class="col-dept">發布單位</th>
+                                    <th style="width: 50%;">標題</th>
+                                    <th style="width: 15%;">發布日期 <i class="fa-solid fa-caret-down"></i></th>
+                                    <th style="min-width: 190px;" class="col-attr">屬性</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="col-dept">人資行政部</td>
+                                    <td><a href="#">春節假期配合事項&開工拜拜說明</a></td>
+                                    <td>2026/02/11</td>
+                                    <td><span class="status-badge status-urgent">重要</span> <span
+                                            class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">人資行政部</td>
+                                    <td><a href="#">2025年優良員工名單暨事蹟表揚</a></td>
+                                    <td>2026/02/04</td>
+                                    <td><span class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">人資行政部</td>
+                                    <td><a href="#">[現貨] HyRead Gaze電子紙閱讀器：凌網員購方案</a></td>
+                                    <td>2026/01/27</td>
+                                    <td><span class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">MIS</td>
+                                    <td><a href="#"># 📢 2026 年 VPN 軟體下載連結</a></td>
+                                    <td>2026/01/23</td>
+                                    <td><span class="status-badge status-urgent">重要</span> <span
+                                            class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">人資行政部</td>
+                                    <td><a href="#">《內訓開課通知》資訊安全基礎課程(必修:資訊K00、資訊L00)上課日:2026/2/4</a></td>
+                                    <td>2026/01/22</td>
+                                    <td><span class="status-badge status-urgent">重要</span> <span
+                                            class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">MIS</td>
+                                    <td><a href="#">🔍資安檢測工具版本說明🔍</a></td>
+                                    <td>2026/01/20</td>
+                                    <td><span class="status-badge status-urgent">重要</span> <span
+                                            class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">MIS</td>
+                                    <td><a href="#">⚠️ 軟體供應商安全公告：授權合規與檢查工具</a></td>
+                                    <td>2026/01/20</td>
+                                    <td><span class="status-badge status-new">緊急</span> <span
+                                            class="status-badge status-urgent">重要</span> <span
+                                            class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">MIS</td>
+                                    <td><a href="#">🔐 2026年防毒軟體下載連結(公司所有資產設備電腦請務必安裝)</a></td>
+                                    <td>2026/01/19</td>
+                                    <td><span class="status-badge status-urgent">重要</span> <span
+                                            class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">人資行政部</td>
+                                    <td><a href="#">《內訓開課報名通知》【資訊安全管理制度(ISMS)資安暨個資通識課程】 報名截止日2026-1-14</a></td>
+                                    <td>2026/01/09</td>
+                                    <td><span class="status-badge status-urgent">重要</span> <span
+                                            class="status-badge status-new">最新</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="col-dept">人資行政部</td>
+                                    <td><a href="#">管理辦法修改通知：出缺勤管理辦法(科技/資訊/知識/全球)</a></td>
+                                    <td>2025/12/30</td>
+                                    <td><span class="status-badge status-new">最新</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Right Sidebar -->
+        <!-- Right Sidebar (Loaded Dynamically) -->
+        <div id="right-sidebar-placeholder"></div>
+    </div>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

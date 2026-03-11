@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>填寫表單 - Hyweb OA System</title>
+    <link rel="icon" type="image/png" href="images/hy_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Floating Toggle Button (Visible when collapsed) -->
+        <button id="floating-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <!-- Left Sidebar (Loaded Dynamically) -->
+        <div id="sidebar-placeholder"></div>
+        <div class="main-body">
+            <!-- Header (Loaded Dynamically) -->
+            <div id="header-placeholder"></div>
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumb" aria-label="細節導覽">
+                    <a href="home.html">首頁</a>
+                    <span class="separator">/</span>
+                    <a href="workflow_index.html">流程表單</a>
+                    <span class="separator">/</span>
+                    <span class="current">填寫表單</span>
+                </nav>
+                <!-- Form Workflow Layout -->
+                <div class="reservation-container">
+                    <!-- Left Sidebar: Form Categories -->
+                    <aside class="reservation-sidebar">
+                        <div class="sidebar-title">流程表單目錄</div>
+                        <div class="reservation-tabs">
+                            <div class="tab-divider">差勤管理</div>
+                            <button class="res-tab active" onclick="location.href='workflow_forms.html'">國外出差申請</button>
+                            <button class="res-tab" onclick="location.href='leave_application.html'">請假申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=銷假申請'">銷假申請</button>
+                            <button class="res-tab" onclick="location.href='overtime_application.html'">超時工作申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='compensatory_leave_application.html'">補休假申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='compensatory_leave_cancel.html'">補休假銷假申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='private_car_application.html'">私車公用申請</button>
+                            <div class="tab-divider">財務行政</div>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=出差報銷(國內)'">出差報銷(國內)</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=出差報銷(國外)'">出差報銷(國外)</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=請購單申請(專案)'">請購單申請(專案)</button>
+                            <button class="res-tab"
+                                onclick="location.href='purchase_request_non_project.html'">請購單申請(非專案)</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=支出請款單申請'">支出請款單申請</button>
+                            <div class="tab-divider">MIS 資訊服務</div>
+                            <button class="res-tab"
+                                onclick="location.href='project_monitoring_application.html'">專案監控服務申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=電信業務申請'">電信業務申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=軟體使用申請'">軟體使用申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=軟體使用移除'">軟體使用移除</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=資產移轉申請'">資產移轉申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=資產處分申請'">資產處分申請</button>
+                            <div class="tab-divider">資源申請與其他</div>
+                            <button class="res-tab" onclick="location.href='resource_requirement.html'">資源需求申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=公函發文申請'">公函發文申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='business_card_application.html'">名片印製申請</button>
+                        </div>
+                    </aside>
+                    <!-- Right Main Content: The Form -->
+                    <div class="reservation-main" style="padding: 0; display: flex; flex-direction: column;">
+                        <!-- Form Header Area -->
+                        <div class="card-inner-header"
+                            style="border-bottom: 1px solid var(--border-color); background: var(--bg-secondary);">
+                            <h2 style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem; margin: 0;">
+                                <span class="material-symbols-outlined"
+                                    style="color: var(--primary-color);">description</span> 填寫國外出差申請
+                            </h2>
+                        </div>
+                        <!-- Scrollable Form Area -->
+                        <div style="padding: 1.5rem 2rem; flex: 1; min-width: 0;">
+                            <div class="info-table-container itinerary-container"
+                                style="padding: 0; border-radius: var(--border-radius); border: 1px solid var(--border-color); overflow: hidden;">
+                                <table class="hy-table compact-table" style="table-layout: fixed; width: 100%;">
+                                    <!-- Single Row Style -->
+                                    <tr>
+                                        <td class="label-cell">填單人 ：</td>
+                                        <td class="content-cell">蔡承恩(HYW032)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell">填單日期 ：</td>
+                                        <td class="content-cell">2026/02/20</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>申請人 ：</td>
+                                        <td class="content-cell">
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <input type="text" value="HYW032" class="form-input"
+                                                    style="width: 100px;">
+                                                <input type="text" value="蔡承恩(HYW032)" class="form-input"
+                                                    style="width: 250px;">
+                                                <button class="btn-form-inline" id="open-proxy-modal"
+                                                    onclick="window.openProxyModal()">
+                                                    <i class="fa-solid fa-user-gear"></i> 設定代理人 </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>英文姓名 (同護照) ：</td>
+                                        <td class="content-cell">
+                                            <input type="text" class="form-input-full" placeholder="請輸入護照英文姓名"
+                                                style="max-width: 400px;">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell">研發替代役役男 ：</td>
+                                        <td class="content-cell">
+                                            <select class="form-select-full" style="width: 120px;">
+                                                <option>否</option>
+                                                <option>是</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>保險受益人 ：</td>
+                                        <td class="content-cell">
+                                            <input type="text" class="form-input-mid" placeholder="請輸入姓名">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>關係 ：</td>
+                                        <td class="content-cell">
+                                            <input type="text" class="form-input-mid" placeholder="請輸入關係">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>受益人身分證號 ：</td>
+                                        <td class="content-cell">
+                                            <input type="text" class="form-input-mid" placeholder="請輸入身分證字號">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>受益人出生日期 ：</td>
+                                        <td class="content-cell">
+                                            <div class="date-picker-wrapper">
+                                                <button type="button" class="date-picker-trigger-btn">
+                                                    <span class="material-symbols-outlined">calendar_today</span>
+                                                    <span class="picker-display-text current-date">選擇日期</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>相關計畫 ：</td>
+                                        <td class="content-cell">
+                                            <div
+                                                style="position: relative; display: flex; align-items: center; max-width: 500px;">
+                                                <input type="text" id="selected-project-input" class="form-input-full"
+                                                    placeholder="請點擊此處或右側圖示選擇計畫" readonly style="cursor: pointer;"
+                                                    onclick="window.openProjectSelector(onProjectConfirm)">
+                                                <i class="fa-solid fa-magnifying-glass"
+                                                    style="position: absolute; right: 12px; color: var(--primary-color); cursor: pointer; font-size: 1.1rem;"
+                                                    onclick="window.openProjectSelector(onProjectConfirm)"></i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>預定出國時間 ：</td>
+                                        <td class="content-cell">
+                                            <div class="date-picker-wrapper">
+                                                <button type="button" class="date-picker-trigger-btn">
+                                                    <span class="material-symbols-outlined">calendar_today</span>
+                                                    <span class="picker-display-text current-date">選擇日期</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>預定回國時間 ：</td>
+                                        <td class="content-cell">
+                                            <div class="date-picker-wrapper">
+                                                <button type="button" class="date-picker-trigger-btn">
+                                                    <span class="material-symbols-outlined">calendar_today</span>
+                                                    <span class="picker-display-text current-date">選擇日期</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell"><span class="required-star">*</span>共計 ：</td>
+                                        <td class="content-cell">
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <input type="text" class="form-input" style="width: 80px;" readonly
+                                                    value="0"> 日
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <!-- Schedule Section (Vertical) -->
+                            <div style="margin-top: 2rem;">
+                                <div
+                                    style="background: var(--nav-active-bg); padding: 10px 15px; border-radius: 8px 8px 0 0; border: 1px solid var(--border-color); border-bottom: none; display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="font-size: 0.9rem; color: var(--primary-color); font-weight: 700;">預定行程
+                                        (除了任務為"專案開發"外，應逐日填寫)</h3>
+                                    <button class="btn-form-inline" id="add-itinerary">
+                                        <i class="fa-solid fa-plus"></i> 新增行程 </button>
+                                </div>
+                                <div class="itinerary-container" id="itinerary-list"
+                                    style="border: 1px solid var(--border-color); border-radius: 0 0 8px 8px; padding: 1.5rem; background: var(--bg-secondary);">
+                                    <!-- Itinerary Item 1 -->
+                                    <div class="form-card-vertical">
+                                        <!-- Delete Icon Button -->
+                                        <button type="button" class="btn-remove-card" title="刪除行程">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                        <!-- First Row: Dates -->
+                                        <div class="form-row-grid">
+                                            <div class="form-group-vertical">
+                                                <label><span class="required-star">*</span>開始日期</label>
+                                                <div class="date-picker-wrapper">
+                                                    <button type="button" class="date-picker-trigger-btn">
+                                                        <span class="material-symbols-outlined">calendar_today</span>
+                                                        <span class="picker-display-text current-date">選擇日期</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="form-group-vertical">
+                                                <label>結束日期</label>
+                                                <div class="date-picker-wrapper">
+                                                    <button type="button" class="date-picker-trigger-btn">
+                                                        <span class="material-symbols-outlined">calendar_today</span>
+                                                        <span class="picker-display-text current-date">選擇日期</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Second Row: Location & Company -->
+                                        <div class="form-row-grid">
+                                            <div class="form-group-vertical">
+                                                <label><span class="required-star">*</span>到達國家/城市</label>
+                                                <input type="text" class="form-input" placeholder="例如：日本/東京">
+                                            </div>
+                                            <div class="form-group-vertical">
+                                                <label><span class="required-star">*</span>被拜訪公司/展覽</label>
+                                                <input type="text" class="form-input" placeholder="例如：SONY 總部">
+                                            </div>
+                                        </div>
+                                        <!-- Third Row: Task & Description -->
+                                        <div class="form-row-grid">
+                                            <div class="form-group-vertical">
+                                                <label><span class="required-star">*</span>任務</label>
+                                                <select class="form-select">
+                                                    <option>專案開發</option>
+                                                    <option>業務洽談</option>
+                                                    <option>參展</option>
+                                                    <option>技術支援</option>
+                                                    <option>其他</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group-vertical">
+                                                <label><span class="required-star">*</span>拜訪重點說明</label>
+                                                <textarea class="form-input" style="height: 38px; min-height: 38px;"
+                                                    placeholder="請輸入說明..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Budget Section -->
+                            <div style="margin-top: 2rem;">
+                                <div
+                                    style="background: var(--nav-active-bg); padding: 10px 15px; border-radius: 8px 8px 0 0; border: 1px solid var(--border-color); border-bottom: none; display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="font-size: 0.9rem; color: var(--primary-color); font-weight: 700;">出國費用預算
+                                    </h3>
+                                    <a href="#"
+                                        style="font-size: 0.8125rem; color: var(--secondary-color); text-decoration: none; font-weight: 600;">(點擊查看費用上限標準)</a>
+                                </div>
+                                <div class="info-table-container"
+                                    style="padding: 0; border: 1px solid var(--border-color); border-top: none;">
+                                    <div
+                                        style="padding: 10px 15px; color: var(--status-danger); font-size: 0.8125rem; background: rgba(220, 38, 38, 0.02); border-bottom: 1px solid var(--border-color);">
+                                        注意：1、自行購買機票，未經核准後開票者，造成之損失自負；2、如實際 > 預算時，除有正當理由，公司得以預算數核定 </div>
+                                    <table class="hy-table compact-table">
+                                        <tr>
+                                            <td class="label-cell">機票支付方式 ：</td>
+                                            <td class="content-cell">
+                                                <div style="display: flex; gap: 20px;">
+                                                    <label
+                                                        style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                                        <input type="radio" name="ticket-type"> 自行購買 </label>
+                                                    <label
+                                                        style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                                        <input type="radio" name="ticket-type"> 公司統一處理 </label>
+                                                    <label
+                                                        style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                                        <input type="radio" name="ticket-type"> 參訪協會統一處理 </label>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="label-cell"><span class="required-star">*</span>預算明細 (必填) ：</td>
+                                            <td class="content-cell">
+                                                <textarea class="form-input-full" style="height: 100px;" placeholder="機票 (新台幣) (必填) :
+機票款支付方式 (必填) :
+住 宿 費 (新台幣) :
+膳 雜 費 (新台幣) :"></textarea>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="label-cell">住 宿 費 (新台幣) ：</td>
+                                            <td class="content-cell">
+                                                <input type="text" class="form-input-mid">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="label-cell">膳 雜 費 (新台幣) ：</td>
+                                            <td class="content-cell">
+                                                <input type="text" class="form-input-mid">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Loan Section -->
+                            <div style="margin-top: 2rem;">
+                                <div
+                                    style="background: var(--nav-active-bg); padding: 10px 15px; border-radius: 8px 8px 0 0; border: 1px solid var(--border-color);">
+                                    <h3 style="font-size: 0.9rem; color: var(--primary-color); font-weight: 700;">暫借款
+                                    </h3>
+                                </div>
+                                <div class="info-table-container"
+                                    style="padding: 0; border: 1px solid var(--border-color); border-top: none;">
+                                    <table class="hy-table compact-table">
+                                        <tr>
+                                            <td class="label-cell">幣別 ：</td>
+                                            <td class="content-cell">
+                                                <select class="form-select-full" style="width: 150px;">
+                                                    <option>新台幣</option>
+                                                    <option>美元</option>
+                                                    <option>歐元</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="label-cell">金額 ：</td>
+                                            <td class="content-cell">
+                                                <input type="text" class="form-input-mid">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- HR Section -->
+                            <div style="margin-top: 2rem;">
+                                <div
+                                    style="background: var(--nav-active-bg); padding: 10px 15px; border-radius: 8px 8px 0 0; border: 1px solid var(--border-color);">
+                                    <h3 style="font-size: 0.9rem; color: var(--primary-color); font-weight: 700;">
+                                        人資行政部待辦事項 </h3>
+                                </div>
+                                <div class="info-table-container"
+                                    style="padding: 0; border: 1px solid var(--border-color); border-top: none;">
+                                    <table class="hy-table compact-table">
+                                        <tr>
+                                            <td class="label-cell">待辦事項 ：</td>
+                                            <td class="content-cell">
+                                                <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                                                    <label
+                                                        style="display: flex; align-items: center; gap: 5px; cursor: pointer;"><input
+                                                            type="checkbox"> 護照</label>
+                                                    <label
+                                                        style="display: flex; align-items: center; gap: 5px; cursor: pointer;"><input
+                                                            type="checkbox"> 簽證</label>
+                                                    <label
+                                                        style="display: flex; align-items: center; gap: 5px; cursor: pointer;"><input
+                                                            type="checkbox"> 機票</label>
+                                                    <label
+                                                        style="display: flex; align-items: center; gap: 5px; cursor: pointer;"><input
+                                                            type="checkbox"> 住宿</label>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="label-cell">其它待辦事項 ：</td>
+                                            <td class="content-cell">
+                                                <textarea class="form-input-full" style="height: 60px;"></textarea>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div style="margin-top: 2rem;">
+                                <div class="uploader-container">
+                                    <input type="file" id="esg-file-input" multiple style="display: none;">
+                                    <button type="button" class="btn-uploader"
+                                        onclick="document.getElementById('esg-file-input').click()">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i> 選擇檔案或拖曳至此 </button>
+                                    <div class="preview-grid" id="preview-grid">
+                                        <!-- Previews will be added here by JS -->
+                                    </div>
+                                    <!-- Existing Files Section -->
+                                    <div class="existing-files-header">
+                                        <i class="fa-solid fa-paperclip"></i> 已上傳附件
+                                    </div>
+                                    <div class="existing-files-list">
+                                        <div class="existing-file-item">
+                                            <div class="file-thumb">
+                                                <i class="fa-solid fa-file-pdf"
+                                                    style="font-size: 1.5rem; color: #f44336;"></i>
+                                                <div class="thumb-overlay"><i class="fa-solid fa-download"></i></div>
+                                            </div>
+                                            <div class="file-info">
+                                                <span class="file-name">出差計畫書.pdf</span>
+                                                <span class="file-date">2026/02/20 14:30</span>
+                                            </div>
+                                            <button type="button" class="btn-remove-file"
+                                                onclick="this.closest('.existing-file-item').remove()" title="刪除檔案">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="upload-warning" style="margin-top: 10px; display: block;">請上傳相關證明附件 (支援
+                                    PDF, Office, JPG, PNG)</span>
+                            </div>
+                            <!-- Footer Actions -->
+                            <div class="form-footer-btns"
+                                style="margin-top: 1rem; padding-top: 1rem; background: transparent; display: flex; gap: 15px; justify-content: center;">
+                                <button class="btn-confirm btn-lg" onclick="location.href='workflow_index.html'">
+                                    <i class="fa-solid fa-check"></i> 確 定 </button>
+                                <button class="btn-reset btn-lg" onclick="location.reload()">
+                                    <i class="fa-solid fa-rotate-left"></i> 重 填 </button>
+                                <button class="btn-cancel btn-lg" onclick="location.href='workflow_index.html'">
+                                    <i class="fa-solid fa-xmark"></i> 取 消 </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Right Sidebar (Loaded Dynamically) -->
+        <div id="right-sidebar-placeholder"></div>
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="lightbox">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img">
+            <div id="lightbox-caption"></div>
+        </div>
+    </div>
+    <!-- Custom JS -->
+    <!-- Custom JS for Page Specific Logic (Itinerary) -->
+    <script>
+        // Callback for project selector
+        function onProjectConfirm(projects) {
+            const input = document.getElementById('selected-project-input');
+            if (input) {
+                // Display the combined full text of selected projects (or empty if none)
+                input.value = projects.map(p => p.fullText).join(', ');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Dynamic Itinerary Logic ---
+            const addItineraryBtn = document.getElementById('add-itinerary');
+            const itineraryList = document.getElementById('itinerary-list');
+
+            if (addItineraryBtn && itineraryList) {
+                addItineraryBtn.addEventListener('click', () => {
+                    const firstCard = itineraryList.querySelector('.form-card-vertical');
+                    if (firstCard) {
+                        const newCard = firstCard.cloneNode(true);
+                        // Reset inputs in new card
+                        newCard.querySelectorAll('input').forEach(input => input.value = '');
+                        newCard.querySelectorAll('textarea').forEach(textarea => textarea.value = '');
+                        newCard.querySelectorAll('.picker-display-text').forEach(span => span.textContent = '選擇日期');
+                        itineraryList.appendChild(newCard);
+                        // Re-initialize date pickers for the new card
+                        if (window.reinitializeDatePickers) {
+                            window.reinitializeDatePickers(newCard);
+                        }
+                    }
+                });
+
+                // Use event delegation for delete buttons
+                itineraryList.addEventListener('click', (e) => {
+                    const removeBtn = e.target.closest('.btn-remove-card');
+                    if (removeBtn) {
+                        const cards = itineraryList.querySelectorAll('.form-card-vertical');
+                        if (cards.length > 1) {
+                            removeBtn.closest('.form-card-vertical').remove();
+                        } else {
+                            alert('至少要有1個行程');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+    <!-- Placeholder for Modals (Proxy & Employee Selection) -->
+    <div id="proxy-modals-placeholder"></div>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

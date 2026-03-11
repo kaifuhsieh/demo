@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard UI</title>
+    <script>
+        // Immediate theme application to prevent flash
+        (function () {
+            const currentTheme = localStorage.getItem("theme");
+            if (currentTheme) {
+                document.documentElement.setAttribute("data-theme", currentTheme);
+            }
+        })();
+    </script>
+    <link rel="icon" type="image/png" href="images/hy_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading</div>
+        </div>
+    </div>
+    <!-- Transition Overlay -->
+    <div class="transition-overlay"></div>
+    <div class="dashboard-container">
+        <!-- Floating Toggle Button (Visible when collapsed) -->
+        <button id="floating-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <!-- Left Sidebar -->
+        <!-- Left Sidebar (Loaded Dynamically) -->
+        <div id="sidebar-placeholder"></div>
+        <div class="main-body">
+            <!-- Header (Loaded Dynamically) -->
+            <div id="header-placeholder"></div>
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <nav class="sub-nav" aria-label="快速功能列">
+                    <a href="#" class="sub-nav-item"><i class="fa-solid fa-building" aria-hidden="true"></i> 會議室預約</a>
+                    <a href="#" class="sub-nav-item"><i class="fa-solid fa-door-open" aria-hidden="true"></i> 外出登記</a>
+                    <a href="#" class="sub-nav-item"><i class="fa-solid fa-laptop-medical" aria-hidden="true"></i>
+                        設備預約</a>
+                    <a href="#" class="sub-nav-item"><i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i>
+                        請款申請</a>
+                    <a href="#" class="sub-nav-item"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+                        出差申請</a>
+                    <a href="#" class="sub-nav-item"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i>
+                        特休請假</a>
+                </nav>
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="banner-container">
+                        <!-- Banner Carousel -->
+                        <div class="banner-carousel">
+                            <div class="carousel-track-container">
+                                <ul class="carousel-track">
+                                    <li class="carousel-slide current-slide">
+                                        <a href="#">
+                                            <img src="images/banner_02.jpg" alt="Banner 1">
+                                            <div class="carousel-caption">第 1 張輪播</div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="#">
+                                            <img src="images/banner_01.jpg" alt="Banner 2">
+                                            <div class="carousel-caption">第 2 張輪播</div>
+                                        </a>
+                                    </li>
+                                    <li class="carousel-slide">
+                                        <a href="#">
+                                            <img src="images/banner_03.jpg" alt="Banner 3">
+                                            <div class="carousel-caption">第 3 張輪播</div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button class="carousel-button carousel-button--left" aria-label="上一張輪播">
+                                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <button class="carousel-button carousel-button--right" aria-label="下一張輪播">
+                                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                            <div class="carousel-nav" role="tablist" aria-label="輪播導覽">
+                                <button class="carousel-indicator current-slide" role="tab" aria-selected="true"
+                                    aria-label="第 1 張輪播"></button>
+                                <button class="carousel-indicator" role="tab" aria-selected="false"
+                                    aria-label="第 2 張輪播"></button>
+                                <button class="carousel-indicator" role="tab" aria-selected="false"
+                                    aria-label="第 3 張輪播"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-container">
+                        <!-- Pending Tasks & Projects Tabbed Card -->
+                        <div class="section-card no-header-bg">
+                            <div class="card-tabs">
+                                <div class="tabs-wrapper">
+                                    <a href="#" class="tab-item active" data-tab="tab-pending" aria-label="待處理事項">
+                                        <i class="fa-solid fa-list-check"></i> 待處理事項 </a>
+                                    <a href="#" class="tab-item" data-tab="tab-projects" aria-label="參與的計劃">
+                                        <i class="fa-solid fa-diagram-project"></i> 參與的計劃 </a>
+                                </div>
+                            </div>
+                            <!-- Tab Content: Pending Tasks -->
+                            <div class="tab-content active" id="tab-pending">
+                                <div class="table-container">
+                                    <table class="home-news-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="col-form">表單</th>
+                                                <th class="col-task">我的作業</th>
+                                                <th class="col-time">送達時間</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="tr-new">
+                                                <td class="col-form"><a
+                                                        href="purchase_request_non_project_approval_view.html"
+                                                        class="title-link"
+                                                        style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">請購單申請非專案</a>
+                                                </td>
+                                                <td class="col-task"><span class="status-badge success">進行中</span></td>
+                                                <td class="col-time">02/18 10:30</td>
+                                            </tr>
+                                            <tr class="tr-new">
+                                                <td class="col-form"><a href="#" class="title-link"
+                                                        style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">加班申請單</a>
+                                                </td>
+                                                <td class="col-task"><span class="status-badge info">已處理</span></td>
+                                                <td class="col-time">02/18 14:15</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-form"><a href="#" class="title-link"
+                                                        style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">報支申請單</a>
+                                                </td>
+                                                <td class="col-task"><span class="status-badge warning">待核定</span></td>
+                                                <td class="col-time">02/19 09:00</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-form"><a href="#" class="title-link"
+                                                        style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">採購申請單</a>
+                                                </td>
+                                                <td class="col-task"><span class="status-badge danger">已逾期</span></td>
+                                                <td class="col-time">02/19 11:20</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Tab Content: Participating Projects -->
+                            <div class="tab-content" id="tab-projects" style="display: none;">
+                                <div class="table-container">
+                                    <table class="home-news-table table-hover">
+                                        <thead>
+                                            <tr
+                                                style="background: rgba(var(--primary-color-rgb), 0.05); border-bottom: 2px solid rgba(var(--primary-color-rgb), 0.1);">
+                                                <th class="col-name">計畫名稱</th>
+                                                <th class="col-code">計畫代號</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="col-name"><a href="#">115年W部門產品行銷支援計畫</a></td>
+                                                <td class="col-code">E2026DE0005</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-name"><a href="#">115年K部門產品行銷支援計畫</a></td>
+                                                <td class="col-code">E2026DE0004</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-name"><a href="#">115年M部門產品行銷支援計畫</a></td>
+                                                <td class="col-code">E2026DE0003</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-name"><a href="#">智慧企業OA內部自動化系統升級計畫</a></td>
+                                                <td class="col-code">E2026DE0002</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- More Button at the bottom-right -->
+                            <div class="tab-actions" style="position: absolute; bottom: 1rem; right: 1.5rem;">
+                                <a href="#" class="more-btn" aria-label="查看更多">更多 <i
+                                        class="fa-solid fa-angle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Stats Row -->
+                <hr class="home-divider">
+                <div class="stats-row">
+                    <a href="#" class="stat-card">
+                        <i class="fa-solid fa-business-time card-icon"></i>
+                        <div class="stat-title">Daily work system </div>
+                        <div class="stat-value">工時管理系統</div>
+                        <i class="fa-solid fa-arrow-right-long hover-arrow"></i>
+                    </a>
+                    <a href="#" class="stat-card">
+                        <i class="fa-solid fa-bullhorn card-icon"></i>
+                        <div class="stat-title">Marcom</div>
+                        <div class="stat-value">企業產品行銷平台</div>
+                        <i class="fa-solid fa-arrow-right-long hover-arrow"></i>
+                    </a>
+                    <a href="#" class="stat-card">
+                        <i class="fa-solid fa-graduation-cap card-icon"></i>
+                        <div class="stat-title">Training platform</div>
+                        <div class="stat-value">員工教育訓練平台</div>
+                        <i class="fa-solid fa-arrow-right-long hover-arrow"></i>
+                    </a>
+                    <a href="#" class="stat-card">
+                        <i class="fa-solid fa-building-user card-icon"></i>
+                        <div class="stat-title">Meeting room reservation</div>
+                        <div class="stat-value">會議室預約</div>
+                        <i class="fa-solid fa-arrow-right-long hover-arrow"></i>
+                    </a>
+                </div>
+                <hr class="home-divider">
+                <!-- News Top Grid: Side-by-Side tables -->
+                <div class="news-top-grid">
+                    <!-- Section: Latest News -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <i class="fa-solid fa-bullhorn" style="color: #3498db;"></i> 最新消息
+                            </div>
+                            <a href="news_list.html" class="more-btn" aria-label="查看更多最新消息">更多 <i
+                                    class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                        <div class="table-container">
+                            <table class="home-news-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-date">發布日期</th>
+                                        <th class="col-title">標題</th>
+                                        <th class="col-dept">發布單位</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-date">2026/02/11</td>
+                                        <td class="col-title">
+                                            <a href="#" class="title-link" title="春節假期配合事項&開工拜拜說明">春節假期配合事項&開工拜拜說明</a>
+                                        </td>
+                                        <td class="col-dept">人資行政部</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/04</td>
+                                        <td class="col-title">
+                                            <a href="#" title="2025年優良員工名單暨事蹟表揚">2025年優良員工名單暨事蹟表揚</a>
+                                        </td>
+                                        <td class="col-dept">人資行政部</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/27</td>
+                                        <td class="col-title">
+                                            <a href="#" class="title-link" title="[現貨] HyRead Gaze電子紙閱讀器：凌網員購方案">[現貨]
+                                                HyRead Gaze電子紙閱讀器：凌網員購方案</a>
+                                        </td>
+                                        <td class="col-dept">人資行政部</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/23</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="# 📢 2026 年 VPN 軟體下載連結"># 📢 2026 年 VPN 軟體下載連結</a></td>
+                                        <td class="col-dept">MIS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/22</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="《內訓開課通知》資訊安全基礎課程(必修:資訊K00)">《內訓開課通知》資訊安全基礎課程(必修:資訊K00)</a></td>
+                                        <td class="col-dept">人資行政部</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/20</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="🔍資安檢測工具版本說明🔍">🔍資安檢測工具版本說明🔍</a></td>
+                                        <td class="col-dept">MIS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/20</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="⚠️ 軟體供應商安全公告：授權合規檢查工具">⚠️ 軟體供應商安全公告：授權合規檢查工具</a></td>
+                                        <td class="col-dept">MIS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/15</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="[活動] 2026 凌網運動會報名開始">[活動] 2026 凌網運動會報名開始</a></td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Section: Welfare Board -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <i class="fa-solid fa-gift" style="color: #e67e22;"></i> 福委會看板
+                            </div>
+                            <a href="#" class="more-btn" aria-label="查看更多福委會看板">更多 <i
+                                    class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                        <div class="table-container">
+                            <table class="home-news-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-date">發布日期</th>
+                                        <th class="col-title">標題</th>
+                                        <th class="col-dept">發布單位</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-date">2026/02/09</td>
+                                        <td class="col-title"><a href="#" class="title-link" title="[活動] 尾牙活動照片來嚕~">[活動]
+                                                尾牙活動照片來嚕~</a></td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/09</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="【一、二月生日禮券】發放通知!!">【一、二月生日禮券】發放通知!!</a>
+                                        </td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/09</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="[中壢] 小年夜活動將於 2026/02/13(五) 舉行">[中壢] 小年夜活動將於 2026/02/13(五) 舉行</a>
+                                        </td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/04</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="[新竹] 小年夜活動將於 2026/02/13(五) 舉行">[新竹] 小年夜活動將於 2026/02/13(五) 舉行</a>
+                                        </td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/30</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="[團購] 2026 第一季團購清單：進口零食">[團購] 2026 第一季團購清單：進口零食</a></td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/25</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="[特約] 凌網特約商店更新公告(2026Q1)">[特約] 凌網特約商店更新公告(2026Q1)</a></td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/20</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="[社團] 凌網羽球社 2026 上半年招生中">[社團] 凌網羽球社 2026 上半年招生中</a></td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/01/18</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="[電影] 3/14 白色情人節電影包場調查">[電影] 3/14 白色情人節電影包場調查</a></td>
+                                        <td class="col-dept">福委會</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <hr class="home-divider">
+                <!-- Dynamic News Grid -->
+                <div class="news-dynamic-grid">
+                    <!-- 政府動態 -->
+                    <div class="section-card news-column">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <i class="fa-solid fa-landmark" style="color: #e67e22;"></i> 政府動態
+                            </div>
+                            <a href="#" class="more-btn">更多 <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                        <div class="table-container">
+                            <table class="home-news-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-date">日期</th>
+                                        <th class="col-title">標題</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-date">2026/02/25</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="數位發展部推動中小企業數位轉型補助計畫">數位發展部推動中小企業數位轉型補助計畫</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/20</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="科技部公布 2026 年重點研發補助領域">科技部公布 2026 年重點研發補助領域</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/15</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="資訊安全法規更新：企業個資保護新標準">資訊安全法規更新：企業個資保護新標準</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/10</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="ESG 永續報告書揭露指引草案公佈">ESG 永續報告書揭露指引草案公佈</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/05</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="政府採購法修正案通過：簡化投標流程">政府採購法修正案通過：簡化投標流程</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- 產業動態 -->
+                    <div class="section-card news-column">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <i class="fa-solid fa-industry" style="color: #27ae60;"></i> 產業動態
+                            </div>
+                            <a href="#" class="more-btn">更多 <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                        <div class="table-container">
+                            <table class="home-news-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-date">日期</th>
+                                        <th class="col-title">標題</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-date">2026/02/24</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="AI 應用產值預計於 2026 年突破千億大關">AI 應用產值預計於 2026 年突破千億大關</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/21</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="全球半導體供應鏈佈局調整趨勢分析">全球半導體供應鏈佈局調整趨勢分析</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/18</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="雲端計算服務市場展望：Hybrid Cloud 成為主流">雲端計算服務市場展望：Hybrid Cloud 成為主流</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/14</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="金融科技創新論壇：區塊鏈在供應鏈金融的應用">金融科技創新論壇：區塊鏈在供應鏈金融的應用</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/08</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="智慧醫療新里程：遠端監控技術成熟">智慧醫療新里程：遠端監控技術成熟</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- 技術研發 -->
+                    <div class="section-card news-column">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <i class="fa-solid fa-microchip" style="color: #8e44ad;"></i> 技術研發
+                            </div>
+                            <a href="#" class="more-btn">更多 <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                        <div class="table-container">
+                            <table class="home-news-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-date">日期</th>
+                                        <th class="col-title">標題</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-date">2026/02/26</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="大型語言模型 (LLM) 在企業內網部署的最佳實踐">大型語言模型 (LLM) 在企業內網部署的最佳實踐</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/22</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="零信任架構 (Zero Trust)：資安防護的下一個趨勢">零信任架構 (Zero Trust)：資安防護的下一個趨勢</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/19</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="Web3 技術在數位版權管理 (DRM) 的創新應用">Web3 技術在數位版權管理 (DRM) 的創新應用</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/13</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="邊緣運算 (Edge Computing) 與物聯網安全整合">邊緣運算 (Edge Computing)
+                                                與物聯網安全整合</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-date">2026/02/07</td>
+                                        <td class="col-title"><a href="#" class="title-link"
+                                                title="量子運算基礎設施的現狀與未來五年的發展">量子運算基礎設施的現狀與未來五年的發展</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div> <!-- closes news-dynamic-grid -->
+            </main> <!-- closes main-content -->
+        </div> <!-- closes main-body -->
+        <!-- Right Sidebar (Loaded Dynamically) -->
+        <div id="right-sidebar-placeholder"></div>
+    </div> <!-- closes dashboard-container -->
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

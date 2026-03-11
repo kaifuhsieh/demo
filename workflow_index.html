@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>填寫表單 - Hyweb OA System</title>
+    <link rel="icon" type="image/png" href="images/hy_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Floating Toggle Button (Visible when collapsed) -->
+        <button id="floating-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <!-- Left Sidebar (Loaded Dynamically) -->
+        <div id="sidebar-placeholder"></div>
+        <div class="main-body">
+            <!-- Header (Loaded Dynamically) -->
+            <div id="header-placeholder"></div>
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumb" aria-label="細節導覽">
+                    <a href="home.html">首頁</a>
+                    <span class="separator">/</span>
+                    <a href="workflow_index.html">流程表單</a>
+                    <span class="separator">/</span>
+                    <span class="current">填寫表單</span>
+                </nav>
+                <!-- Form Workflow Layout -->
+                <div class="reservation-container">
+                    <!-- Left Sidebar: Form Categories -->
+                    <aside class="reservation-sidebar">
+                        <div class="sidebar-title">流程表單目錄</div>
+                        <div class="reservation-tabs">
+                            <div class="tab-divider">差勤管理</div>
+                            <button class="res-tab" onclick="location.href='workflow_forms.html'">國外出差申請</button>
+                            <button class="res-tab" onclick="location.href='leave_application.html'">請假申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=銷假申請'">銷假申請</button>
+                            <button class="res-tab" onclick="location.href='overtime_application.html'">超時工作申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='compensatory_leave_application.html'">補休假申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='compensatory_leave_cancel.html'">補休假銷假申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='private_car_application.html'">私車公用申請</button>
+                            <div class="tab-divider">財務行政</div>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=出差報銷(國內)'">出差報銷(國內)</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=出差報銷(國外)'">出差報銷(國外)</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=請購單申請(專案)'">請購單申請(專案)</button>
+                            <button class="res-tab"
+                                onclick="location.href='purchase_request_non_project.html'">請購單申請(非專案)</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=支出請款單申請'">支出請款單申請</button>
+                            <div class="tab-divider">MIS 資訊服務</div>
+                            <button class="res-tab"
+                                onclick="location.href='project_monitoring_application.html'">專案監控服務申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=電信業務申請'">電信業務申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=軟體使用申請'">軟體使用申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=軟體使用移除'">軟體使用移除</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=資產移轉申請'">資產移轉申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=資產處分申請'">資產處分申請</button>
+                            <div class="tab-divider">資源申請與其他</div>
+                            <button class="res-tab" onclick="location.href='resource_requirement.html'">資源需求申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='form_placeholder.html?title=公函發文申請'">公函發文申請</button>
+                            <button class="res-tab"
+                                onclick="location.href='business_card_application.html'">名片印製申請</button>
+                        </div>
+                    </aside>
+                    <!-- Right Main Content: Guidance -->
+                    <div class="reservation-main" style="padding: 0; display: flex; flex-direction: column;">
+                        <!-- Form Header Area -->
+                        <div class="card-inner-header"
+                            style="border-bottom: 1px solid var(--border-color); background: var(--bg-secondary);">
+                            <h2 style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem; margin: 0;">
+                                <span class="material-symbols-outlined"
+                                    style="color: var(--primary-color);">description</span> 填寫表單
+                            </h2>
+                        </div>
+                        <!-- Empty Content Area -->
+                        <div class="reservation-empty-state">
+                            <div class="reservation-prompt">
+                                <div class="prompt-icon">
+                                    <span class="material-symbols-outlined">arrow_back</span>
+                                </div>
+                                <div class="prompt-text">
+                                    <h3>請點選左側表單</h3>
+                                    <p>從左側目錄中選擇您需要填寫的表單</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Right Sidebar (Loaded Dynamically) -->
+        <div id="right-sidebar-placeholder"></div>
+    </div>
+    <!-- Custom JS -->
+    <!-- Modals Placeholders -->
+    <div id="proxy-modals-placeholder"></div>
+    <div id="project-selector-placeholder"></div>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

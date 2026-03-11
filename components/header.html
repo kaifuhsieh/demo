@@ -1,0 +1,75 @@
+<header class="header-row">
+    <div class="header-content">
+        <div class="header-left">
+            <h1><img src="images/hy_logo.png" alt="Hyweb">Hyweb OA System</h1>
+        </div>
+        <div class="header-right">
+            <div class="search-wrapper" id="header-search-wrapper">
+                <div class="search-main-row">
+                    <input type="text" class="search-input" placeholder="搜尋專案、消息或員工...">
+                    <button class="icon-btn" id="search-toggle-btn" aria-label="搜尋">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="search-options">
+                    <label class="search-option">
+                        <input type="radio" name="search-type" value="project" checked>
+                        <span class="option-label">專案計畫</span>
+                    </label>
+                    <label class="search-option">
+                        <input type="radio" name="search-type" value="news">
+                        <span class="option-label">最新消息</span>
+                    </label>
+                    <label class="search-option">
+                        <input type="radio" name="search-type" value="employee">
+                        <span class="option-label">員工</span>
+                    </label>
+                </div>
+            </div>
+            <button class="icon-btn" aria-label="通知">
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+            </button>
+            <div class="settings-wrapper" id="header-settings-wrapper">
+                <button class="icon-btn" id="settings-toggle-btn" aria-label="設定">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                </button>
+                <div class="settings-dropdown">
+                    <div class="settings-section">
+                        <div class="section-label">外觀模式</div>
+                        <div class="theme-switch-row">
+                            <span class="material-symbols-outlined theme-icon">light_mode</span>
+                            <label class="theme-switch" for="checkbox">
+                                <input type="checkbox" id="checkbox" />
+                                <div class="slider round"></div>
+                            </label>
+                            <span class="material-symbols-outlined theme-icon">dark_mode</span>
+                        </div>
+                    </div>
+                    <div class="settings-divider"></div>
+                    <div class="settings-section">
+                        <div class="section-label">系統字級</div>
+                        <div class="font-size-control">
+                            <button class="font-btn" id="font-decrease" aria-label="減小字體">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <div class="font-value-display">
+                                <span id="font-size-value">100</span>%
+                            </div>
+                            <button class="font-btn" id="font-increase" aria-label="加大字體">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="settings-divider"></div>
+                    <button class="settings-login-btn" onclick="location.href='login.html'">
+                        <i class="fa-solid fa-right-from-bracket"></i> 登出 </button>
+                </div>
+            </div>
+            <button id="right-sidebar-toggle-trigger" class="icon-btn ai-highlight" aria-label="開啟右側選單">
+                <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                <span class="online-status"></span>
+                <span class="ai-label-header">AI助理</span>
+            </button>
+        </div>
+    </div>
+</header>

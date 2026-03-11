@@ -1,0 +1,67 @@
+<!-- Project Selector Modal Component -->
+<div class="modal-overlay" id="project-selector-modal" style="z-index: 2000;">
+    <div class="modal-container" style="max-width: 900px;">
+        <div class="modal-header">
+            <h3><span class="material-symbols-outlined">account_tree</span> 選擇相關計畫</h3>
+            <button class="modal-close" id="close-project-modal-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="selector-v2-wrapper">
+                <!-- Search Section -->
+                <div class="search-row-highlight">
+                    <div class="form-group-vertical">
+                        <label>輸入計畫代碼、名稱</label>
+                        <div class="search-form-wrapper">
+                            <div class="search-input-container">
+                                <input type="text" class="form-input" placeholder="請輸入關鍵字搜尋..."
+                                    id="project-search-input">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            </div>
+                            <button class="btn-search-primary" id="project-search-btn">
+                                <i class="fa-solid fa-magnifying-glass"></i> 按此搜尋 </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Selector Grid -->
+                <div class="selector-grid">
+                    <!-- Available List -->
+                    <div class="list-box-container">
+                        <span class="list-label">所有計畫清單</span>
+                        <div class="list-box" id="available-project-list">
+                            <div class="list-item" data-id="E2026DE0005" data-name="115年W部門產品行銷支援計畫">
+                                E2026DE0005(115年W部門產品行銷支援計畫) </div>
+                            <div class="list-item" data-id="E2026DE0004" data-name="115年K部門產品行銷支援計畫">
+                                E2026DE0004(115年K部門產品行銷支援計畫) </div>
+                            <div class="list-item" data-id="E2026DE0003" data-name="115年M部門產品行銷支援計畫">
+                                E2026DE0003(115年M部門產品行銷支援計畫) </div>
+                            <div class="list-item" data-id="E2026DE0002" data-name="智慧企業OA內部自動化系統升級計畫">
+                                E2026DE0002(智慧企業OA內部自動化系統升級計畫) </div>
+                            <div class="list-item" data-id="E2026DE0001" data-name="全球數位轉型顧問諮詢計畫">
+                                E2026DE0001(全球數位轉型顧問諮詢計畫) </div>
+                        </div>
+                    </div>
+                    <!-- Mid Action Buttons -->
+                    <div class="transfer-btns">
+                        <button class="btn-transfer" id="add-project" title="加入"><i
+                                class="fa-solid fa-chevron-right"></i></button>
+                        <button class="btn-transfer" id="remove-project" title="移除"><i
+                                class="fa-solid fa-chevron-left"></i></button>
+                    </div>
+                    <!-- Selected List -->
+                    <div class="list-box-container">
+                        <span class="list-label">已選計畫</span>
+                        <div class="list-box" id="selected-project-list">
+                            <!-- Selected items will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel btn-md" id="cancel-project-selection"><i class="fa-solid fa-xmark"></i> 取
+                消</button>
+            <button class="btn-confirm btn-md" id="confirm-project-selection"><i class="fa-solid fa-check"></i> 確
+                定</button>
+        </div>
+    </div>
+</div>

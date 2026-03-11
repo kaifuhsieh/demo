@@ -1,0 +1,80 @@
+/* --- Theme Definition (Modern Sass 3.0+) --- */
+:root {
+    /* Base Variables */
+    --bg-color: #f1f5f9;
+    --bg-color-rgb: 241, 245, 249;
+    --sidebar-bg: #ffffff;
+    --text-primary: #002d5c;
+    --text-secondary: #5e7e96;
+    --card-bg: #ffffff;
+    --header-bg: #ffffff;
+    --border-color: #e2eaf1;
+    --table-header-bg: #f8fbfe;
+    --table-border: #ecf1f6;
+    --nav-hover: #f1f7fc;
+    --nav-active-bg: rgba(1, 86, 162, 0.08);
+
+    /* Hyweb Corporate Brand Palette */
+    --primary-color: #0156A2;
+    --primary-color-rgb: 1, 86, 162;
+    --secondary-color: #0165E0;
+    --highlight-color: #1CB6FE;
+    --accent-color: #11DDDD;
+    --card-shadow: 0 12px 40px rgba(0, 45, 92, 0.15);
+    --bg-secondary: #f8fbfe;
+
+    --status-positive: #059669;
+    --status-warning: #d97706;
+    --status-info: #0284c7;
+    --status-danger: #dc2626;
+
+    --border-radius: 1rem;
+    --placeholder-opacity: 0.45;
+    --transition-speed: 0.3s;
+}
+
+/* System Dark Theme Preference */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg-color: #0d1117;
+        --bg-color-rgb: 13, 17, 23;
+        --sidebar-bg: #010409;
+        --text-primary: #dce4ee;
+        --text-secondary: #a8b1bb;
+        --card-bg: #161b22;
+        --header-bg: #0d1117;
+        --border-color: #21262d;
+        --table-header-bg: #161b22;
+        --table-border: #30363d;
+        --nav-hover: rgba(255, 255, 255, 0.03);
+        --nav-active-bg: rgba(67, 97, 238, 0.2);
+
+        --primary-color: #22bafb;
+        --primary-color-rgb: 91, 225, 255;
+        --secondary-color: #1CB6FE;
+        --highlight-color: #11DDDD;
+        --accent-color: #11DDDD;
+        --card-shadow: 0 15px 50px rgba(0, 0, 0, 0.95);
+        --bg-secondary: #0d1117;
+
+        --status-positive: #34d399;
+        --status-warning: #fbbf24;
+        --status-info: #38bdf8;
+        --status-danger: #f87171;
+        --placeholder-opacity: 0.6;
+    }
+}
+
+/* Explicit Themes */
+:root[data-theme="light"] {
+    --bg-color: #f1f5f9;
+}
+
+:root[data-theme="dark"] {
+    --bg-color: #0d1117;
+    --text-primary: #cbd5e1;
+    --text-secondary: #8b949e;
+    --card-bg: #161b22;
+    --primary-color: #13a9e9;
+    --placeholder-opacity: 0.6;
+}

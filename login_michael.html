@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入 - HYweb OA System (Michael)</title>
+    <link rel="icon" type="image/png" href="images/hy_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body class="login-body">
+    <main class="login-card">
+        <header class="login-header">
+            <img src="images/hy_logo.png" alt="Hyweb Logo">
+            <h1 class="system-title">HYweb OA System</h1>
+        </header>
+        <form class="login-form" action="home_michael.html"> <!-- Redirect to home_michael.html on submit for demo -->
+            <div class="input-group">
+                <label for="username" class="sr-only">帳號</label>
+                <input type="text" id="username" class="login-input" placeholder="請輸入帳號" required aria-required="true"
+                    value="Michael">
+                <i class="fa-regular fa-user input-icon" aria-hidden="true"></i>
+            </div>
+            <div class="input-group">
+                <label for="password" class="sr-only">密碼</label>
+                <input type="password" id="password" class="login-input" placeholder="請輸入密碼" required
+                    aria-required="true" value="********">
+                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                <button type="button" aria-label="顯示密碼"
+                    style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #888; cursor: pointer;">
+                    <i class="fa-regular fa-eye-slash" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button type="submit" class="login-btn">登入</button>
+            <button type="button" class="secondary-btn">行動版外勤登記</button>
+        </form>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>請購單內容預覽 - Hyweb OA System</title>
+    <link rel="icon" type="image/png" href="images/hy_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Floating Toggle Button -->
+        <button id="floating-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <!-- Left Sidebar (Loaded Dynamically) -->
+        <div id="sidebar-placeholder"></div>
+        <div class="main-body">
+            <!-- Header (Loaded Dynamically) -->
+            <div id="header-placeholder"></div>
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumb" aria-label="細節導覽">
+                    <a href="home.html">首頁</a>
+                    <span class="separator">/</span>
+                    <a href="workflow_index.html">流程表單</a>
+                    <span class="separator">/</span>
+                    <a href="processed_tasks.html">我的事項</a>
+                    <span class="separator">/</span>
+                    <span class="current">請購單內容預覽</span>
+                </nav>
+                <!-- Form Workflow Layout -->
+                <div class="reservation-container reversed">
+                    <!-- Right Main Content: The Form -->
+                    <div class="reservation-main" style="padding: 0; display: flex; flex-direction: column;">
+                        <!-- Form Header Area -->
+                        <div class="section-card-header">
+                            <div class="header-content">
+                                <h2 style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="material-symbols-outlined">description</span> 請購單內容預覽 <span
+                                            class="status-badge-mini completed"
+                                            style="margin-left: 10px; font-size: 0.875rem; padding: 4px 12px;">已送出</span>
+                                    </div>
+                                    <div
+                                        style="color: var(--text-secondary); font-size: 0.8125rem; font-weight: 500; margin-left: 36px;">
+                                        編號：PR-20260311-001 </div>
+                                </h2>
+                            </div>
+                        </div>
+                        <!-- Scrollable Form Area -->
+                        <div style="padding: 1.5rem 2rem; flex: 1; min-width: 0;">
+                            <div class="info-table-container"
+                                style="padding: 0; border-radius: var(--border-radius); border: 1px solid var(--border-color); overflow: hidden; background: var(--card-bg); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); position: relative;">
+                                <table class="hy-table compact-table" style="table-layout: fixed; width: 100%;">
+                                    <!-- Requester Info -->
+                                    <tr>
+                                        <td class="label-cell" style="width: 180px;">填單人 ：</td>
+                                        <td class="content-cell">
+                                            <div
+                                                style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                                                <span>蔡承恩(3301)</span>
+                                                <span style="color: var(--text-secondary); font-size: 0.875rem;">
+                                                    <i class="fa-regular fa-calendar-check"
+                                                        style="margin-right: 5px;"></i> 送出日期 ： 2026/03/11 </span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Applicant -->
+                                    <tr>
+                                        <td class="label-cell">申請人 ：</td>
+                                        <td class="content-cell"> 蔡承恩(HYW032) </td>
+                                    </tr>
+                                    <!-- Company -->
+                                    <tr>
+                                        <td class="label-cell">公 司 ：</td>
+                                        <td class="content-cell"> 資訊 </td>
+                                    </tr>
+                                    <!-- Project -->
+                                    <tr>
+                                        <td class="label-cell">相關計畫 ：</td>
+                                        <td class="content-cell"> [P2024001] AI 自動化辦公系統開發案 </td>
+                                    </tr>
+                                    <!-- Asset Category -->
+                                    <tr>
+                                        <td class="label-cell">資產類別 ：</td>
+                                        <td class="content-cell"> 電腦硬體設備 </td>
+                                    </tr>
+                                    <!-- Amount -->
+                                    <tr>
+                                        <td class="label-cell">台幣未稅金額 ：</td>
+                                        <td class="content-cell">
+                                            <span style="font-weight: 700; color: var(--primary-color);">85,000</span> 元
+                                        </td>
+                                    </tr>
+                                    <!-- Product and Usage -->
+                                    <tr>
+                                        <td class="label-cell">產品及用途 ：</td>
+                                        <td class="content-cell">
+                                            <div style="white-space: pre-wrap; line-height: 1.6;">採購項目： 1. Lenovo
+                                                ThinkPad T14 Gen4 筆記型電腦 x 2 2. DDR5 32GB RAM 模組 x 4 3. Samsung 990 Pro
+                                                2TB NVMe SSD x 4 用途說明： - 提供新進工程師開發用電腦 - 升級現有工作站記憶體與儲存空間 - 改善開發環境效能</div>
+                                        </td>
+                                    </tr>
+                                    <!-- Reference Vendor -->
+                                    <tr>
+                                        <td class="label-cell">參考廠商 ：</td>
+                                        <td class="content-cell"> 聯強國際、精技電腦、展碁國際 </td>
+                                    </tr>
+                                    <!-- Vendor Selection -->
+                                    <tr>
+                                        <td class="label-cell">廠商選定方式 ：</td>
+                                        <td class="content-cell"> 比價 </td>
+                                    </tr>
+                                    <!-- Delivery Info -->
+                                    <tr>
+                                        <td class="label-cell">送貨資訊 ：</td>
+                                        <td class="content-cell">
+                                            <div style="white-space: pre-wrap; line-height: 1.6;">預計交貨：2026/03/25
+                                                地址：台北市內湖區瑞光路XXX號 收貨人：蔡承恩 電話：02-XXXX-XXXX</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label-cell">MIS會簽 ：</td>
+                                        <td class="content-cell"> 是 </td>
+                                    </tr>
+                                    <!-- Attachments -->
+                                    <tr>
+                                        <td class="label-cell">附 件 ：</td>
+                                        <td class="content-cell" style="padding: 1.25rem;">
+                                            <div class="uploader-container no-border">
+                                                <div class="existing-files-list">
+                                                    <div class="existing-file-item">
+                                                        <div class="file-thumb">
+                                                            <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png"
+                                                                alt="PDF Icon"
+                                                                style="padding: 10px; object-fit: contain;">
+                                                        </div>
+                                                        <div class="file-info">
+                                                            <span class="file-name"
+                                                                style="font-weight: 700; color: var(--text-primary);">報價單_聯強國際.pdf</span>
+                                                            <span class="file-date"
+                                                                style="font-size: 0.75rem; color: var(--text-secondary);">245
+                                                                KB / 2026/03/10</span>
+                                                        </div>
+                                                        <button type="button" class="btn-remove-file"
+                                                            style="visibility: hidden;">
+                                                            <i class="fa-solid fa-download"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="existing-file-item">
+                                                        <div class="file-thumb">
+                                                            <img src="https://cdn-icons-png.flaticon.com/512/281/281760.png"
+                                                                alt="Excel Icon"
+                                                                style="padding: 10px; object-fit: contain;">
+                                                        </div>
+                                                        <div class="file-info">
+                                                            <span class="file-name"
+                                                                style="font-weight: 700; color: var(--text-primary);">設備規格書.xlsx</span>
+                                                            <span class="file-date"
+                                                                style="font-size: 0.75rem; color: var(--text-secondary);">128
+                                                                KB / 2026/03/10</span>
+                                                        </div>
+                                                        <button type="button" class="btn-remove-file"
+                                                            style="visibility: hidden;">
+                                                            <i class="fa-solid fa-download"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <!-- Revoke Reason Container (Hidden by default) -->
+                            <div id="revoke-reason-container"
+                                style="display: none; margin-top: 1.5rem; animation: fadeIn 0.3s ease;">
+                                <div style="margin-bottom: 10px; font-weight: 600; color: var(--status-danger);">
+                                    <i class="fa-solid fa-circle-exclamation"></i> 撤銷原因
+                                </div>
+                                <textarea class="form-input-full" placeholder="請填入原因"
+                                    style="height: 100px; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.875rem; line-height: 1.6;"></textarea>
+                            </div>
+                            <!-- Footer Actions -->
+                            <div class="form-footer-btns"
+                                style="margin-top: 1.5rem; padding-top: 1rem; background: transparent; display: flex; gap: 15px; justify-content: center;">
+                                <button class="btn-reset btn-lg" onclick="showRevokeReason()">
+                                    <i class="fa-solid fa-rotate-left"></i> 撤 銷 </button>
+                                <button class="btn-confirm btn-lg" onclick="window.print()">
+                                    <i class="fa-solid fa-print"></i> 列 印 </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Workflow Steps -->
+                    <aside class="reservation-sidebar">
+                        <div class="sidebar-title" style="display: flex; align-items: center; gap: 8px;">
+                            <span class="material-symbols-outlined"
+                                style="font-size: 1.25rem;">assignment_turned_in</span> 審核流程狀態
+                        </div>
+                        <div class="workflow-status">
+                            <!-- Step 1: Completed -->
+                            <div class="status-item completed">
+                                <div class="status-icon completed">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">員工提交申請</span>
+                                        <span class="status-date">2026/03/11</span>
+                                    </div>
+                                    <span class="status-desc">填寫採購申請表單 - 蔡承恩 <span
+                                            class="status-badge-mini completed">已完成</span></span>
+                                </div>
+                            </div>
+                            <!-- Step 2: Completed -->
+                            <div class="status-item completed">
+                                <div class="status-icon completed">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">主管審核</span>
+                                        <span class="status-date">2026/03/11</span>
+                                    </div>
+                                    <span class="status-desc"
+                                        style="display: flex; align-items: center; gap: 4px;">直屬主管審批 - 林志明 <span
+                                            style="color: var(--status-danger);">(代)</span> <span
+                                            class="status-badge-mini completed">已完成</span></span>
+                                </div>
+                            </div>
+                            <!-- Step 3: Current -->
+                            <div class="status-item current">
+                                <div class="status-icon current">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">MIS 審核</span>
+                                        <span class="status-date">2026/03/11</span>
+                                    </div>
+                                    <span class="status-desc">資訊部門審核 - 陳小明 <span
+                                            class="status-badge-mini pending">待審核</span></span>
+                                </div>
+                            </div>
+                            <!-- Step 4: Pending -->
+                            <div class="status-item">
+                                <div class="status-icon pending">
+                                    <i class="fa-regular fa-circle"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">採購審核</span>
+                                    </div>
+                                    <span class="status-desc">採購部門審核 - 王大同</span>
+                                </div>
+                            </div>
+                            <!-- Step 5: Pending -->
+                            <div class="status-item">
+                                <div class="status-icon pending">
+                                    <i class="fa-regular fa-circle"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">GM 審核</span>
+                                    </div>
+                                    <span class="status-desc">金額超過門檻時需要 - 張大千</span>
+                                </div>
+                            </div>
+                            <!-- Step 6: Pending -->
+                            <div class="status-item">
+                                <div class="status-icon pending">
+                                    <i class="fa-regular fa-circle"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">詢價作業</span>
+                                    </div>
+                                    <span class="status-desc">廠商報價 - 李部員</span>
+                                </div>
+                            </div>
+                            <!-- Step 7: Pending -->
+                            <div class="status-item">
+                                <div class="status-icon pending">
+                                    <i class="fa-regular fa-circle"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">採購選商</span>
+                                    </div>
+                                    <span class="status-desc">選擇供應商 - 趙專員</span>
+                                </div>
+                            </div>
+                            <!-- Step 8: Pending -->
+                            <div class="status-item">
+                                <div class="status-icon pending">
+                                    <i class="fa-regular fa-circle"></i>
+                                </div>
+                                <div class="status-content">
+                                    <div class="status-header">
+                                        <span class="status-title">下單至 ERP</span>
+                                    </div>
+                                    <span class="status-desc">完成採購 - 孫管員</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </main>
+        </div>
+        <!-- Right Sidebar (Loaded Dynamically) -->
+        <div id="right-sidebar-placeholder"></div>
+    </div>
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <script>
+        function showRevokeReason() {
+            const container = document.getElementById('revoke-reason-container');
+            if (container) {
+                container.style.display = 'block';
+                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                // Optional: focus the textarea
+                const textarea = container.querySelector('textarea');
+                if (textarea) textarea.focus();
+            }
+        }
+    </script>
+    <script>
+        window.SIDEBAR_PATH = 'components/sidebar_michael.html';
+        window.CUSTOM_LOGIN_PAGE = 'login_michael.html';
+    </script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

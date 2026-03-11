@@ -1,0 +1,166 @@
+<!-- Proxy Application Modal -->
+<div class="modal-overlay" id="proxy-modal">
+    <div class="modal-container" style="max-width: 900px;">
+        <div class="modal-header">
+            <h3><span class="material-symbols-outlined">person_add</span> 申請代理人設定</h3>
+            <button class="modal-close" id="close-proxy-modal-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="proxy-form-container">
+                <div class="form-row-grid">
+                    <div class="form-group-vertical">
+                        <label>申請人</label>
+                        <input type="text" class="form-input" value="蔡承恩(HYW032)" readonly disabled>
+                    </div>
+                    <div class="form-group-vertical">
+                        <label><span class="required-star">*</span>代理人</label>
+                        <div class="input-with-warning" style="cursor: pointer;" id="trigger-employee-picker">
+                            <input type="text" id="proxy-id-display" class="form-input" placeholder="ID"
+                                style="width: 100px; cursor: pointer;" readonly>
+                            <input type="text" id="proxy-name-display" class="form-input" placeholder="請選擇代理人"
+                                style="flex: 1; cursor: pointer;" readonly>
+                            <div class="warning-msg">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">error</span> 代理人不能為空
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row-grid">
+                    <div class="form-group-vertical">
+                        <label><span class="required-star">*</span>代理開始時間</label>
+                        <div class="date-picker-wrapper">
+                            <button type="button" class="date-picker-trigger-btn">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                <span class="picker-display-text current-date">選擇開始日期</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group-vertical">
+                        <label><span class="required-star">*</span>代理結束時間</label>
+                        <div class="date-picker-wrapper">
+                            <button type="button" class="date-picker-trigger-btn">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                <span class="picker-display-text current-date">選擇結束日期</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group-vertical" style="margin-top: 1.5rem;">
+                    <label>申請原因</label>
+                    <textarea class="form-input" placeholder="請輸入委託代理之具體對等職務或事由..."
+                        style="height: 100px; resize: vertical;"></textarea>
+                </div>
+                <div class="checkbox-section">
+                    <div class="section-title">
+                        <span class="material-symbols-outlined">checklist</span> 代理表單權限選擇
+                    </div>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item"><input type="checkbox" checked> 計畫註銷單</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 計畫申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 計畫變更</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 委外成本毛利分析</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 公函發文表單</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 私車公用申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 國外出差申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 請假申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 國內出差報銷</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 國外出差報銷</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 銷假申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 補休假銷假申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 超時工作申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 補休假申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 名片印製申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 資源需求申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 訂單新增申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 訂單變更申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 訂單刪除申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 專案監控服務申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 電信業務申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 軟體使用申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 軟體使用移除申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 資產移轉申請</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 年度績效考核</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 部門年度績效考核</label>
+                        <label class="checkbox-item"><input type="checkbox" checked> 支出請款單</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-reset btn-md" id="reset-proxy-form"><i class="fa-solid fa-rotate-left"></i> 重 填</button>
+            <button class="btn-confirm btn-md" id="confirm-proxy-btn"><i class="fa-solid fa-check"></i> 確 定</button>
+        </div>
+    </div>
+</div>
+<!-- Employee Picker Modal (Launched from Proxy Modal) -->
+<div class="modal-overlay" id="employee-modal" style="z-index: 2000;">
+    <div class="modal-container" style="max-width: 900px;">
+        <div class="modal-header">
+            <h3><span class="material-symbols-outlined">badge</span> 選擇員工</h3>
+            <button class="modal-close" id="close-employee-modal-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="selector-v2-wrapper">
+                <!-- Top Search Actions -->
+                <div class="search-row-highlight">
+                    <div class="form-group-vertical">
+                        <label>輸入員工人號、姓名</label>
+                        <div class="search-form-wrapper">
+                            <select class="form-select">
+                                <option>全部部門</option>
+                                <option>R01 資訊部</option>
+                                <option>M02 行銷部</option>
+                                <option>A03 行政部</option>
+                            </select>
+                            <div class="search-input-container">
+                                <input type="text" class="form-input" placeholder="請輸入關鍵字搜尋...">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            </div>
+                            <button class="btn-search-primary">
+                                <i class="fa-solid fa-magnifying-glass"></i> 按此搜尋 </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Selector Grid -->
+                <div class="selector-grid">
+                    <!-- Available List -->
+                    <div class="list-box-container">
+                        <span class="list-label">待選員工清單</span>
+                        <div class="list-box">
+                            <div class="list-item" data-id="87008" data-name="蘇國盛(87008)">蘇國盛 (87008)</div>
+                            <div class="list-item" data-id="A6915" data-name="盧緯達(A6915)">盧緯達 (A6915)</div>
+                            <div class="list-item" data-id="H1234" data-name="張美玲(H1234)">張美玲 (H1234)</div>
+                            <div class="list-item" data-id="W5678" data-name="王小名(W5678)">王小名 (W5678)</div>
+                            <div class="list-item" data-id="L9012" data-name="李大同(L9012)">李大同 (L9012)</div>
+                            <div class="list-item" data-id="C3456" data-name="陳阿明(C3456)">陳阿明 (C3456)</div>
+                            <div class="list-item" data-id="L7890" data-name="林曉華(L7890)">林曉華 (L7890)</div>
+                        </div>
+                    </div>
+                    <!-- Mid Action Buttons -->
+                    <div class="transfer-btns">
+                        <button class="btn-transfer" id="add-employee" title="加入"><i
+                                class="fa-solid fa-chevron-right"></i></button>
+                        <button class="btn-transfer" id="remove-employee" title="移除"><i
+                                class="fa-solid fa-chevron-left"></i></button>
+                    </div>
+                    <!-- Selected List -->
+                    <div class="list-box-container">
+                        <span class="list-label">已選代理人清單</span>
+                        <div class="list-box" id="selected-employee-list">
+                            <!-- Selected items will appear here -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom Options -->
+                <div
+                    style="margin-top: 1.5rem; display: flex; align-items: center; justify-content: flex-end; gap: 20px;">
+                    <label
+                        style="display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" style="width: 18px; height: 18px;"> 加入我的常用聯絡人 </label>
+                    <button class="btn-confirm btn-md" id="confirm-employee-selection"><i class="fa-solid fa-check"></i>
+                        確 定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

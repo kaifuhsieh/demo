@@ -1,0 +1,168 @@
+<aside class="sidebar">
+    <button id="left-sidebar-toggle" class="sidebar-toggle-btn" aria-label="切換側邊欄">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+    </button>
+    <div class="avatar-container">
+        <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="avatar">
+        <div class="employee-info">
+            <span class="employee-name">Alex 蔡承恩</span>
+            <span class="employee-id">HYW032</span>
+            <span class="employee-department">R01 資訊軟體開發部</span>
+        </div>
+    </div>
+    <nav class="nav-menu">
+        <button class="nav-item" data-page="home" data-tooltip="首頁" title="首頁" onclick="location.href='home.html'">
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            <span class="nav-text">首頁</span>
+        </button>
+        <div class="nav-group" data-group="workflow">
+            <button class="nav-item" data-tooltip="流程表單" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" title="流程表單" aria-hidden="true">hub</span>
+                <span class="nav-text">流程表單</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item" data-page="pending" onclick="location.href='pending_tasks.html'">我的事項</div>
+                <div class="sub-item" data-page="forms" onclick="location.href='workflow_index.html'">填寫表單</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="admin">
+            <button class="nav-item" data-tooltip="行政管理" title="行政管理" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">key</span>
+                <span class="nav-text">行政管理</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item" data-page="outing" onclick="location.href='outing_registration.html'">外出登記</div>
+                <div class="sub-item" data-page="equipment" onclick="location.href='equipment_reservation.html'">設備預約
+                </div>
+                <div class="sub-item" data-page="bulletin" onclick="location.href='bulletin_board.html'">公布欄</div>
+                <div class="sub-item">查詢統計</div>
+                <div class="sub-item">表單規章</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="sales">
+            <button class="nav-item" data-tooltip="業務管理" title="業務管理" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+                <span class="nav-text">業務管理</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">客戶清單</div>
+                <div class="sub-item">業績報表</div>
+                <div class="sub-item">公海客戶</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="project">
+            <button class="nav-item" data-tooltip="計畫管理" title="計畫管理" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                <span class="nav-text">計畫管理</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">計畫清單</div>
+                <div class="sub-item">進度回報</div>
+                <div class="sub-item">成本分析</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="invoice">
+            <button class="nav-item" data-tooltip="發票管理" title="發票管理" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+                <span class="nav-text">發票管理</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">發票開立</div>
+                <div class="sub-item">發票查詢</div>
+                <div class="sub-item">作廢申請</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="hr">
+            <button class="nav-item" data-tooltip="人力資源" title="人力資源" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                <span class="nav-text">人力資源</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">員工資料</div>
+                <div class="sub-item">假勤作業</div>
+                <div class="sub-item">薪資專區</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="kpi">
+            <button class="nav-item" data-tooltip="績效考核" title="績效考核" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
+                <span class="nav-text">績效考核</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">目標設定</div>
+                <div class="sub-item">期中考核</div>
+                <div class="sub-item">期末考評</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="training">
+            <button class="nav-item" data-tooltip="教育訓練" title="教育訓練" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">co_present</span>
+                <span class="nav-text">教育訓練</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">線上課程</div>
+                <div class="sub-item">報名中心</div>
+                <div class="sub-item">訓練記錄</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="exam">
+            <button class="nav-item" data-tooltip="線上測驗" title="線上測驗" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">cloud</span>
+                <span class="nav-text">線上測驗</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">題庫管理</div>
+                <div class="sub-item">測驗清單</div>
+                <div class="sub-item">成绩查詢</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="knowledge">
+            <button class="nav-item" data-tooltip="知識訂單" title="知識訂單" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                <span class="nav-text">知識訂單</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">訂單查詢</div>
+                <div class="sub-item">派工管理</div>
+                <div class="sub-item">結案審核</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="esg">
+            <button class="nav-item" data-tooltip="ESG專區" title="ESG專區" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">eco</span>
+                <span class="nav-text">ESG專區</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item" data-page="esg-survey" onclick="location.href='esg_survey.html'">員工交通調查</div>
+            </div>
+        </div>
+        <div class="nav-group" data-group="settings">
+            <button class="nav-item" data-tooltip="個人設置" aria-haspopup="true" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">computer</span>
+                <span class="nav-text">個人設置</span>
+                <span class="material-symbols-outlined arrow-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="sub-menu">
+                <div class="sub-item">個人資料</div>
+                <div class="sub-item">密碼修改</div>
+                <div class="sub-item">偏好設定</div>
+            </div>
+        </div>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="sidebar-copyright">
+            <p>© Hyweb All Rights Reserved</p>
+        </div>
+    </div>
+</aside>
